@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Aether Academy</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body class="dark-theme">
+    <!-- Ambient Background Blobs -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="db-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    AETHER<span class="logo-accent">ACADEMY</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li>
+                        <a href="#my-courses" class="sidebar-link active" data-tab="my-courses">
+                            <i class="fa-solid fa-book-open"></i> <span>My Courses</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#study-notes" class="sidebar-link" data-tab="study-notes">
+                            <i class="fa-solid fa-file-pdf"></i> <span>Study Material</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#live-classes" class="sidebar-link" data-tab="live-classes">
+                            <i class="fa-solid fa-video"></i> <span>Live Sessions</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/courses" class="sidebar-link">
+                            <i class="fa-solid fa-graduation-cap"></i> <span>Buy Courses</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="btn btn-secondary btn-block">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="db-main">
+            <!-- Header bar -->
+            <header class="db-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" aria-label="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <h1>Welcome Back, <span id="student-name" class="text-gradient">Student</span>!</h1>
+                </div>
+                <div class="header-right">
+                    <button id="theme-toggle" aria-label="Toggle Theme" class="btn-theme-toggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="user-badge">
+                        <div class="user-avatar" id="user-avatar-lbl">S</div>
+                        <span id="user-role-badge">Student</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="db-body">
+                <!-- My Courses Tab -->
+                <section id="tab-content-my-courses" class="tab-panel active">
+                    <div class="welcome-banner">
+                        <div class="banner-text">
+                            <h2>Supercharge Your Prep!</h2>
+                            <p>Track your schedule, access recorded classes, and check daily goals below.</p>
+                        </div>
+                        <div class="banner-icon"><i class="fa-solid fa-bolt"></i></div>
+                    </div>
+
+                    <div class="db-section-header">
+                        <h3>Your Enrolled Batches</h3>
+                    </div>
+
+                    <div class="courses-grid" id="enrolled-courses-container">
+                        <!-- Enrolled course cards will be injected dynamically -->
+                        <div class="loading-state">
+                            <i class="fa-solid fa-spinner fa-spin"></i> Loading enrolled courses...
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Study Notes Tab -->
+                <section id="tab-content-study-notes" class="tab-panel">
+                    <div class="db-section-header">
+                        <h3>Download Smart PDF Notes</h3>
+                        <p>Access high-quality formula sheets, lecture PDFs, and worksheets from our mentors.</p>
+                    </div>
+
+                    <div class="materials-list" id="materials-container">
+                        <!-- Study materials list will be injected dynamically -->
+                        <div class="empty-state">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <p>No study materials uploaded for your courses yet.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Classes Tab -->
+                <section id="tab-content-live-classes" class="tab-panel">
+                    <div class="db-section-header">
+                        <h3>Interactive Live & Recorded Sessions</h3>
+                        <p>Watch daily live schedules or replay older recordings from your batch library.</p>
+                    </div>
+
+                    <div class="video-lectures-grid" id="videos-container">
+                        <!-- Video elements injected here -->
+                        <div class="empty-state">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <p>Select a course card to view associated lecture videos.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Dashboard Script -->
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

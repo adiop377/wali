@@ -1,0 +1,355 @@
+/* ==========================================
+   AETHER ACADEMY STUDENT DASHBOARD STYLESHEET
+   ========================================== */
+
+.dashboard-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+}
+
+/* Sidebar navigation styling */
+.db-sidebar {
+    width: 260px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: transform var(--transition-normal);
+}
+
+.sidebar-header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar-header .logo {
+    font-size: 1.25rem;
+}
+
+.sidebar-menu {
+    flex-grow: 1;
+    padding: 24px 16px;
+}
+.sidebar-menu ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all var(--transition-fast);
+}
+.sidebar-link:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.03);
+}
+.light-theme .sidebar-link:hover {
+    background: rgba(0, 0, 0, 0.02);
+}
+.sidebar-link.active {
+    background: var(--gradient-primary);
+    color: #ffffff;
+}
+
+.sidebar-footer {
+    padding: 24px 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Main content workspace */
+.db-main {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.db-header {
+    height: 75px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.header-left h1 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+#sidebar-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px 6px 6px;
+    border-radius: 30px;
+}
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+}
+#user-role-badge {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+}
+
+/* Dashboard Body content */
+.db-body {
+    padding: 40px;
+    flex-grow: 1;
+}
+
+/* Tabs panel handling */
+.tab-panel {
+    display: none;
+}
+.tab-panel.active {
+    display: block;
+    animation: tabFadeIn 0.4s ease;
+}
+@keyframes tabFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0.15) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+.banner-text h2 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+.banner-text p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+.banner-icon {
+    font-size: 2.5rem;
+    color: var(--accent-cyan);
+    animation: bannerIconPulse 2s infinite alternate;
+}
+@keyframes bannerIconPulse {
+    0% { transform: scale(1) rotate(0); filter: drop-shadow(0 0 5px var(--accent-cyan)); }
+    100% { transform: scale(1.1) rotate(10deg); filter: drop-shadow(0 0 15px var(--accent-cyan)); }
+}
+
+.db-section-header {
+    margin-bottom: 25px;
+}
+.db-section-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+.db-section-header p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Loading & Empty states */
+.loading-state, .empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 20px;
+    font-size: 0.95rem;
+}
+.empty-state i {
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Material PDF download cards */
+.materials-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.material-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all var(--transition-fast);
+}
+.material-item:hover {
+    border-color: var(--border-hover);
+    transform: translateX(4px);
+}
+.material-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.material-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+.material-details h4 {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+.material-details p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Video Lecture styling */
+.video-lectures-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+.video-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all var(--transition-fast);
+}
+.video-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+}
+.video-thumb {
+    height: 160px;
+    position: relative;
+    background: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.play-btn-overlay {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: transform var(--transition-fast);
+    padding-left: 3px;
+}
+.video-card:hover .play-btn-overlay {
+    transform: scale(1.15);
+}
+.video-card-body {
+    padding: 16px;
+}
+.video-card-body h4 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.video-card-body p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Responsive Dashboard Menu */
+@media (max-width: 768px) {
+    #sidebar-toggle {
+        display: block;
+    }
+    .db-sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        bottom: 0;
+    }
+    .db-sidebar.active {
+        transform: translateX(260px);
+    }
+    .db-header {
+        padding: 0 20px;
+    }
+    .db-body {
+        padding: 20px;
+    }
+    .welcome-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .banner-icon {
+        align-self: flex-end;
+    }
+}

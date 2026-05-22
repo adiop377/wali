@@ -1,0 +1,245 @@
+/* ==========================================
+   AETHER ACADEMY ADMIN PANEL STYLESHEET
+   ========================================== */
+
+/* Stats overview cards grid */
+.stats-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+.overview-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: var(--shadow-main);
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+}
+.overview-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-hover);
+}
+.ov-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.45rem;
+    color: #ffffff;
+}
+.ov-icon.purple { background-color: var(--accent-purple); }
+.ov-icon.cyan { background-color: var(--accent-cyan); }
+.ov-icon.pink { background-color: var(--accent-pink); }
+.ov-icon.orange { background-color: var(--accent-orange); }
+
+.ov-details h3 {
+    font-family: var(--font-heading);
+    font-size: 1.65rem;
+    font-weight: 800;
+}
+.ov-details p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Dashboard splits */
+.admin-recent-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.recent-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-main);
+}
+.box-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+.box-header h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Premium Admin Tables */
+.table-wrapper {
+    overflow-x: auto;
+    width: 100%;
+}
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.85rem;
+}
+.admin-table th, .admin-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+.admin-table th {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.1);
+}
+.light-theme .admin-table th {
+    background: rgba(0, 0, 0, 0.02);
+}
+.admin-table td {
+    color: var(--text-secondary);
+}
+.admin-table tr:last-child td {
+    border-bottom: none;
+}
+.admin-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.01);
+}
+.light-theme .admin-table tbody tr:hover {
+    background: rgba(0, 0, 0, 0.005);
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.status-badge.active {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+}
+
+/* Manage Course/Material Splits */
+.manage-split {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 35px;
+    align-items: start;
+}
+.list-container, .form-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-main);
+}
+
+/* Compact Lists */
+.courses-compact-list, .materials-compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.compact-item {
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color var(--transition-fast);
+}
+.light-theme .compact-item {
+    background: rgba(255, 255, 255, 0.4);
+}
+.compact-item:hover {
+    border-color: var(--border-hover);
+}
+.compact-details h4 {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+.compact-details p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+.compact-actions {
+    display: flex;
+    gap: 8px;
+}
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+.btn-icon:hover {
+    color: #ffffff;
+}
+.btn-icon.edit:hover {
+    background: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+}
+.btn-icon.delete:hover {
+    background: #ef4444;
+    border-color: #ef4444;
+}
+
+/* Form Styling */
+.admin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.admin-form input, .admin-form textarea, .admin-form select {
+    width: 100%;
+    background: var(--bg-primary);
+    border: 1.5px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    transition: border-color var(--transition-fast);
+}
+.admin-form input:focus, .admin-form textarea:focus, .admin-form select:focus {
+    outline: none;
+    border-color: var(--accent-purple);
+}
+.admin-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+.form-group-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+.form-actions {
+    display: flex;
+    gap: 10px;
+}
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 1024px) {
+    .admin-recent-split {
+        grid-template-columns: 1fr;
+    }
+    .manage-split {
+        grid-template-columns: 1fr;
+    }
+}

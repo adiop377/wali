@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses & Batches | Aether Academy</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/courses.css">
+    
+    <!-- Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="dark-theme">
+    <!-- Ambient Background Blobs -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="container navbar">
+            <a href="/" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                AETHER<span class="logo-accent">ACADEMY</span>
+            </a>
+            
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/courses" class="nav-link active">Courses</a></li>
+                    <li id="nav-item-dashboard" class="hidden"><a href="/dashboard" class="nav-link">Dashboard</a></li>
+                    <li id="nav-item-admin" class="hidden"><a href="/admin" class="nav-link">Admin Panel</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Toggle Theme" class="btn-theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="/login" id="btn-login-nav" class="btn btn-primary">Sign In</a>
+                <div id="user-profile-nav" class="user-profile-badge hidden">
+                    <div class="avatar" id="avatar-nav-lbl">U</div>
+                    <span id="name-nav-lbl">Student</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Course Catalog -->
+    <main class="courses-catalog-page">
+        <section class="catalog-hero">
+            <div class="container text-center">
+                <span class="pill-badge">Batch Library</span>
+                <h1>Explore Our Premium <span class="text-gradient">Batches</span></h1>
+                <p>Unlock structured coaching classes, mock tests, and mentor support curated for IIT-JEE, NEET, and Web Development.</p>
+            </div>
+        </section>
+
+        <!-- Filters & Search Section -->
+        <section class="catalog-controls">
+            <div class="container">
+                <div class="controls-wrapper glass-panel">
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="course-search-input" placeholder="Search courses or topics...">
+                    </div>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-category="all">All Programs</button>
+                        <button class="filter-tab" data-category="engineering">IIT-JEE</button>
+                        <button class="filter-tab" data-category="medical">NEET</button>
+                        <button class="filter-tab" data-category="webdev">Development</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Grid -->
+        <section class="catalog-grid-section">
+            <div class="container">
+                <div class="courses-grid" id="courses-catalog-container">
+                    <div class="loading-state">
+                        <i class="fa-solid fa-spinner fa-spin"></i> Loading courses...
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Aether Academy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Syllabus Details Modal -->
+    <div class="modal-overlay" id="syllabus-modal">
+        <div class="modal-card glass-panel">
+            <button class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+            <div class="modal-header">
+                <span id="modal-course-badge" class="course-badge popular">Popular</span>
+                <h2 id="modal-course-title">Engineering Mastery Course</h2>
+                <p id="modal-course-duration"><i class="fa-regular fa-clock"></i> 12 Months duration</p>
+            </div>
+            <div class="modal-body">
+                <h3>Syllabus Breakdown</h3>
+                <ul class="syllabus-list" id="modal-syllabus-list">
+                    <!-- Dynamic Syllabus items -->
+                </ul>
+            </div>
+            <div class="modal-footer">
+                <div class="modal-price-box">
+                    <span class="original-price" id="modal-original-price">₹24,999</span>
+                    <span class="sale-price" id="modal-price">₹12,499</span>
+                </div>
+                <button class="btn btn-primary" id="modal-enroll-btn">Enroll Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Catalog Script -->
+    <script src="js/courses.js"></script>
+</body>
+</html>

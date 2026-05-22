@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aether Academy | Premium Coaching & Learning Institute</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Aether Academy offers premium, interactive coaching and courses designed by expert mentors. Access live classes, study materials, and track your learning progress.">
+    <meta name="keywords" content="coaching, academy, online courses, software engineering, IIT JEE, competitive exams, learn online">
+    
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Gradients for Glassmorphism Context -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+    <div class="blob-bg blob-3"></div>
+
+    <!-- Header & Navigation -->
+    <header id="main-header">
+        <div class="container navbar-container">
+            <a href="#" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                AETHER<span class="logo-accent">ACADEMY</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="/" class="nav-link active">Home</a></li>
+                    <li><a href="/courses" class="nav-link">Courses</a></li>
+                    <li><a href="/why-us" class="nav-link">Why Choose Us</a></li>
+                    <li><a href="/gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="/contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Toggle Theme" class="btn-theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="/login" class="btn btn-secondary nav-btn-login">
+                    <i class="fa-solid fa-user"></i> Student Login
+                </a>
+                <a href="/login?admin=true" class="btn-admin-link" title="Admin Access">
+                    <i class="fa-solid fa-lock"></i>
+                </a>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open Navigation Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="hero-tagline">
+                        <span class="pulse-dot"></span>
+                        <span class="tagline-text">Next-Gen Education Platform</span>
+                    </div>
+                    <h1 class="hero-title">
+                        Elevate Your Skills. <br>
+                        <span class="text-gradient">Shape Your Future.</span>
+                    </h1>
+                    <p class="hero-description">
+                        Aether Academy brings you world-class mentors, top-tier study materials, and interactive learning environments to help you ace your exams and unlock your potential.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#courses" class="btn btn-primary btn-glow">
+                            Explore Batches <i class="fa-solid fa-arrow-right-long"></i>
+                        </a>
+                        <a href="#why-us" class="btn btn-outline">
+                            Learn More
+                        </a>
+                    </div>
+                    <div class="hero-stats-quick">
+                        <div class="stat-quick-item">
+                            <span class="stat-num">98%</span>
+                            <span class="stat-lbl">Success Rate</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="stat-quick-item">
+                            <span class="stat-num">15K+</span>
+                            <span class="stat-lbl">Students Guided</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="stat-quick-item">
+                            <span class="stat-num">50+</span>
+                            <span class="stat-lbl">Expert Mentors</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-glass-card main-card">
+                        <img src="assets/hero_illustration.png" alt="Aether Academy Interactive Learning" class="hero-illustration">
+                        
+                        <!-- Floating Glass Badges -->
+                        <div class="floating-badge badge-1">
+                            <div class="badge-icon"><i class="fa-solid fa-video"></i></div>
+                            <div class="badge-text">
+                                <span class="badge-title">Live Class</span>
+                                <span class="badge-subtitle">100+ Hours Weekly</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-2">
+                            <div class="badge-icon"><i class="fa-solid fa-trophy"></i></div>
+                            <div class="badge-text">
+                                <span class="badge-title">Top Ranks</span>
+                                <span class="badge-subtitle">National Level</span>
+                            </div>
+                        </div>
+                        <div class="floating-badge badge-3">
+                            <div class="badge-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                            <div class="badge-text">
+                                <span class="badge-title">Smart Notes</span>
+                                <span class="badge-subtitle">Downloadable PDFs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section id="stats" class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper purple">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" data-target="15000">15,000+</h3>
+                            <p class="stat-label">Enrolled Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper cyan">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" data-target="24">24+</h3>
+                            <p class="stat-label">Featured Batches</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper pink">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" data-target="49">4.9/5</h3>
+                            <p class="stat-label">Student Rating</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-wrapper orange">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 class="stat-value" data-target="120">120+</h3>
+                            <p class="stat-label">Partner Recruiters</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Courses Section -->
+        <section id="courses" class="courses-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Empower Yourself</span>
+                    <h2 class="section-title">Popular Batches & Programs</h2>
+                    <p class="section-desc">Choose from our highly specialized batches designed to guide you step-by-step to your goals.</p>
+                </div>
+                
+                <div class="courses-grid" id="featured-courses-list">
+                    <!-- Course Card 1 -->
+                    <div class="course-card">
+                        <div class="course-badge popular">Popular</div>
+                        <div class="course-thumb">
+                            <div class="thumb-overlay"></div>
+                            <img src="assets/course_engineering.png" alt="Advanced Engineering Batch">
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span class="duration"><i class="fa-regular fa-clock"></i> 12 Months</span>
+                                <span class="rating"><i class="fa-solid fa-star"></i> 4.9 (420 reviews)</span>
+                            </div>
+                            <h3 class="course-title">Engineering Mastery (IIT-JEE Main & Advanced)</h3>
+                            <p class="course-summary">Comprehensive coaching covering Physics, Chemistry, and Mathematics from core concepts to advanced problem-solving techniques.</p>
+                            
+                            <div class="course-features">
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> Live Classes</span>
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> 1-on-1 Doubt Solving</span>
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> PDF Study Notes</span>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price">₹12,499</span>
+                                    <span class="original-price">₹24,999</span>
+                                </div>
+                                <a href="/courses" class="btn btn-secondary btn-sm">View Syllabus</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 2 -->
+                    <div class="course-card">
+                        <div class="course-badge premium">Premium</div>
+                        <div class="course-thumb">
+                            <div class="thumb-overlay"></div>
+                            <img src="assets/course_medical.png" alt="NEET Medical Achievers Batch">
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span class="duration"><i class="fa-regular fa-clock"></i> 12 Months</span>
+                                <span class="rating"><i class="fa-solid fa-star"></i> 4.8 (380 reviews)</span>
+                            </div>
+                            <h3 class="course-title">NEET Elite Achievers (Medical Entrance)</h3>
+                            <p class="course-summary">Excel in NEET Biology, Physics, and Chemistry. Includes daily mock tests, visual animated explanations, and custom worksheets.</p>
+                            
+                            <div class="course-features">
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> Daily Practice Papers</span>
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> Custom Mock Exams</span>
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> Printed Material</span>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price">₹14,999</span>
+                                    <span class="original-price">₹29,999</span>
+                                </div>
+                                <a href="/courses" class="btn btn-secondary btn-sm">View Syllabus</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Course Card 3 -->
+                    <div class="course-card">
+                        <div class="course-badge trending">Trending</div>
+                        <div class="course-thumb">
+                            <div class="thumb-overlay"></div>
+                            <img src="assets/course_webdev.png" alt="Full Stack Developer Batch">
+                        </div>
+                        <div class="course-body">
+                            <div class="course-meta">
+                                <span class="duration"><i class="fa-regular fa-clock"></i> 6 Months</span>
+                                <span class="rating"><i class="fa-solid fa-star"></i> 5.0 (510 reviews)</span>
+                            </div>
+                            <h3 class="course-title">Full-Stack Web Development Bootcamp</h3>
+                            <p class="course-summary">Build real-world web apps. Learn HTML5, CSS3, Javascript, Node.js, Express, databases, and build fully production-ready apps.</p>
+                            
+                            <div class="course-features">
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> Real Projects</span>
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> Placement Support</span>
+                                <span class="feat-pill"><i class="fa-solid fa-circle-check"></i> Code Reviews</span>
+                            </div>
+                            
+                            <div class="course-footer">
+                                <div class="course-price">
+                                    <span class="price">₹9,999</span>
+                                    <span class="original-price">₹19,999</span>
+                                </div>
+                                <a href="/courses" class="btn btn-secondary btn-sm">View Syllabus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="/courses" class="btn btn-outline btn-lg">
+                        View All Batches <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Newsletter / CTA Section -->
+        <section class="cta-newsletter-section">
+            <div class="container">
+                <div class="cta-newsletter-card">
+                    <div class="cta-text">
+                        <h2>Start Your Success Journey Today</h2>
+                        <p>Subscribe to our newsletter to receive free study planner resources, sample notes, and announcements regarding upcoming free webinars.</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow">Subscribe Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col-about">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    AETHER<span class="logo-accent">ACADEMY</span>
+                </a>
+                <p class="footer-desc">Empowering students through premium educational resources, interactive lectures, and dedicated guidance. Building leaders for tomorrow.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Popular Batches</h4>
+                <ul>
+                    <li><a href="/courses">IIT-JEE Main & Advanced</a></li>
+                    <li><a href="/courses">NEET Medical Achievers</a></li>
+                    <li><a href="/courses">Foundation Class 9th & 10th</a></li>
+                    <li><a href="/courses">Full-Stack Development Bootcamp</a></li>
+                    <li><a href="/courses">Data Structures & Algorithms</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/courses">Courses</a></li>
+                    <li><a href="/why-us">Why Choose Us</a></li>
+                    <li><a href="/gallery">Gallery</a></li>
+                    <li><a href="/login">Student Dashboard</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col" id="contact">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>102, Cyber Heights, Tech Zone, Sector-62, Noida, UP, India</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>admissions@aetheracademy.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 Aether Academy. All Rights Reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="dot"></span>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="js/main.js"></script>
+</body>
+</html>

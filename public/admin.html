@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Aether Academy</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="dark-theme">
+    <!-- Ambient Background Blobs -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+
+    <div class="dashboard-wrapper">
+        <!-- Sidebar Navigation -->
+        <aside class="db-sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    AETHER<span class="logo-accent">ACADEMY</span>
+                </a>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li>
+                        <a href="#overview" class="sidebar-link active" data-tab="overview">
+                            <i class="fa-solid fa-chart-pie"></i> <span>Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#manage-courses" class="sidebar-link" data-tab="manage-courses">
+                            <i class="fa-solid fa-graduation-cap"></i> <span>Manage Courses</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#upload-materials" class="sidebar-link" data-tab="upload-materials">
+                            <i class="fa-solid fa-file-arrow-up"></i> <span>Upload Materials</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#track-enrollments" class="sidebar-link" data-tab="track-enrollments">
+                            <i class="fa-solid fa-users"></i> <span>Enrollments</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="btn btn-secondary btn-block">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="db-main">
+            <!-- Header bar -->
+            <header class="db-header">
+                <div class="header-left">
+                    <button id="sidebar-toggle" aria-label="Toggle Sidebar"><i class="fa-solid fa-bars"></i></button>
+                    <h1>Admin Control <span class="text-gradient">Panel</span></h1>
+                </div>
+                <div class="header-right">
+                    <button id="theme-toggle" aria-label="Toggle Theme" class="btn-theme-toggle">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <div class="user-badge">
+                        <div class="user-avatar" id="user-avatar-lbl">A</div>
+                        <span id="user-role-badge">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Body -->
+            <div class="db-body">
+                <!-- Overview Tab -->
+                <section id="tab-content-overview" class="tab-panel active">
+                    <div class="stats-overview-grid">
+                        <div class="overview-card">
+                            <div class="ov-icon purple"><i class="fa-solid fa-users"></i></div>
+                            <div class="ov-details">
+                                <h3 id="stat-total-students">--</h3>
+                                <p>Total Registered Students</p>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="ov-icon cyan"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div class="ov-details">
+                                <h3 id="stat-total-courses">--</h3>
+                                <p>Active Batches</p>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="ov-icon pink"><i class="fa-solid fa-cart-shopping"></i></div>
+                            <div class="ov-details">
+                                <h3 id="stat-total-enrollments">--</h3>
+                                <p>Paid Enrollments</p>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="ov-icon orange"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                            <div class="ov-details">
+                                <h3 id="stat-total-revenue">₹--</h3>
+                                <p>Total Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-recent-split">
+                        <div class="recent-box">
+                            <div class="box-header">
+                                <h3>Quick Course Preview</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Course Name</th>
+                                            <th>Price</th>
+                                            <th>Duration</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="overview-courses-tbody">
+                                        <tr>
+                                            <td colspan="3" class="text-center">Loading courses...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="recent-box">
+                            <div class="box-header">
+                                <h3>Recent Enrollments</h3>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Course</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="overview-enrollments-tbody">
+                                        <tr>
+                                            <td colspan="3" class="text-center">Loading enrollments...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Manage Courses Tab -->
+                <section id="tab-content-manage-courses" class="tab-panel">
+                    <div class="manage-split">
+                        <!-- Left Side: Courses List -->
+                        <div class="list-container">
+                            <div class="db-section-header">
+                                <h3>Active Batches</h3>
+                            </div>
+                            <div class="courses-compact-list" id="admin-courses-list">
+                                <!-- Dynamic courses list -->
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Create/Edit Form -->
+                        <div class="form-container">
+                            <div class="db-section-header">
+                                <h3 id="course-form-title">Create New Batch</h3>
+                            </div>
+                            <form id="course-manage-form" class="admin-form">
+                                <input type="hidden" id="course-edit-id">
+                                
+                                <div class="form-group">
+                                    <label for="course-title">Course Title</label>
+                                    <input type="text" id="course-title" placeholder="e.g. Advanced Chemistry Mastery" required>
+                                </div>
+                                
+                                <div class="form-group-row">
+                                    <div class="form-group">
+                                        <label for="course-price">Price (INR)</label>
+                                        <input type="number" id="course-price" placeholder="9999" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="course-duration">Duration</label>
+                                        <input type="text" id="course-duration" placeholder="e.g. 12 Months" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="course-description">Short Description</label>
+                                    <textarea id="course-description" placeholder="Provide a brief summary of the batch program..." required></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="course-syllabus">Syllabus Details (One per line)</label>
+                                    <textarea id="course-syllabus" placeholder="Physics mechanics&#10;Organic Chemistry&#10;Calculus Foundations"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="course-video">Sample Lecture Links (Pipe separated Title|URL, one per line)</label>
+                                    <textarea id="course-video" placeholder="Introduction Lecture|https://youtube.com/watch?v=..."></textarea>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary" id="btn-course-submit">Create Course</button>
+                                    <button type="button" class="btn btn-secondary hidden" id="btn-course-cancel">Cancel Edit</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upload Materials Tab -->
+                <section id="tab-content-upload-materials" class="tab-panel">
+                    <div class="manage-split">
+                        <!-- Left Side: Upload list -->
+                        <div class="list-container">
+                            <div class="db-section-header">
+                                <h3>Uploaded Lecture Notes & Worksheets</h3>
+                            </div>
+                            <div class="materials-compact-list" id="admin-materials-list">
+                                <!-- Dynamic materials -->
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Form -->
+                        <div class="form-container">
+                            <div class="db-section-header">
+                                <h3>Upload Study Material</h3>
+                            </div>
+                            <form id="material-upload-form" class="admin-form">
+                                <div class="form-group">
+                                    <label for="material-course-select">Select Course</label>
+                                    <select id="material-course-select" required>
+                                        <option value="">-- Choose Course --</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="material-title">Document Title</label>
+                                    <input type="text" id="material-title" placeholder="e.g. Fluid Mechanics Formulas Sheet" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="material-file-url">Resource URL / File Path</label>
+                                    <input type="text" id="material-file-url" placeholder="Paste Cloudinary file URL or local link..." required>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Upload Document</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Track Enrollments Tab -->
+                <section id="tab-content-track-enrollments" class="tab-panel">
+                    <div class="db-section-header">
+                        <h3>Student Enrollment Records</h3>
+                        <p>Track all successful registrations and payments processed via Razorpay.</p>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Enrollment ID</th>
+                                    <th>Student Name</th>
+                                    <th>Student Email</th>
+                                    <th>Course Batch</th>
+                                    <th>Payment ID</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-enrollments-tbody">
+                                <!-- Dynamic list -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Admin Script -->
+    <script src="js/admin.js"></script>
+</body>
+</html>

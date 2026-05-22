@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Gallery | Aether Academy</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="Take a visual tour of Aether Academy's premium, high-tech campus environments, interactive classrooms, study pods, and collaborative student lounges.">
+    <meta name="keywords" content="campus gallery, coaching classes photos, high-tech classroom, study lounge, Aether Academy">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <!-- Background Gradients -->
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+    <div class="blob-bg blob-3"></div>
+
+    <!-- Header & Navigation -->
+    <header id="main-header">
+        <div class="container navbar-container">
+            <a href="/" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                AETHER<span class="logo-accent">ACADEMY</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li><a href="/courses" class="nav-link">Courses</a></li>
+                    <li><a href="/why-us" class="nav-link">Why Choose Us</a></li>
+                    <li><a href="/gallery" class="nav-link active">Gallery</a></li>
+                    <li><a href="/contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Toggle Theme" class="btn-theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <a href="/login" class="btn btn-secondary nav-btn-login">
+                    <i class="fa-solid fa-user"></i> Student Login
+                </a>
+                <a href="/login?admin=true" class="btn-admin-link" title="Admin Access">
+                    <i class="fa-solid fa-lock"></i>
+                </a>
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open Navigation Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding-top: 80px;">
+        <!-- Standalone Gallery Section -->
+        <section id="gallery" class="gallery-section" style="background-color: transparent;">
+            <div class="container">
+                <div class="section-header" style="text-align: center; margin-bottom: 50px;">
+                    <span class="section-tag" style="margin: 0 auto 10px;">Campus Life</span>
+                    <h2 class="section-title">Our Learning Environment</h2>
+                    <p class="section-desc" style="margin: 0 auto;">Take a look inside our high-tech campuses, premium study halls, and active learning hubs.</p>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- Gallery Item 1 -->
+                    <div class="gallery-item">
+                        <img src="assets/gallery_classroom.png" alt="Interactive Classroom">
+                        <div class="gallery-overlay">
+                            <span class="gallery-category">Classroom</span>
+                            <h4>Interactive Smart Classrooms</h4>
+                            <p>Equipped with advanced visual aids and collaborative setups.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2 -->
+                    <div class="gallery-item">
+                        <img src="assets/gallery_study.png" alt="Study Pods">
+                        <div class="gallery-overlay">
+                            <span class="gallery-category">Library</span>
+                            <h4>Premium Study Pods</h4>
+                            <p>Quiet, distraction-free zones designed for deep focus sessions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3 -->
+                    <div class="gallery-item">
+                        <img src="assets/gallery_mentor.png" alt="Mentorship Studio">
+                        <div class="gallery-overlay">
+                            <span class="gallery-category">Mentorship</span>
+                            <h4>Expert Mentorship Studio</h4>
+                            <p>Where top mentors deliver premium high-tech interactive lectures.</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 4 -->
+                    <div class="gallery-item">
+                        <img src="assets/gallery_students.png" alt="Student Collaboration">
+                        <div class="gallery-overlay">
+                            <span class="gallery-category">Collaboration</span>
+                            <h4>Collaborative Zones</h4>
+                            <p>Spaces for peer-to-peer discussions, group projects, and brainstorming.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Newsletter Section -->
+        <section class="cta-newsletter-section" style="padding-bottom: 80px;">
+            <div class="container">
+                <div class="cta-newsletter-card">
+                    <div class="cta-text">
+                        <h2>Experience Aether Academy Firsthand</h2>
+                        <p>Sign up to receive free study planner resources, sample notes, and announcements regarding upcoming free webinars.</p>
+                    </div>
+                    <form class="newsletter-form" id="newsletter-form">
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow">Subscribe Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-col-about">
+                <a href="#" class="logo">
+                    <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    AETHER<span class="logo-accent">ACADEMY</span>
+                </a>
+                <p class="footer-desc">Empowering students through premium educational resources, interactive lectures, and dedicated guidance. Building leaders for tomorrow.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Popular Batches</h4>
+                <ul>
+                    <li><a href="/courses">IIT-JEE Main & Advanced</a></li>
+                    <li><a href="/courses">NEET Medical Achievers</a></li>
+                    <li><a href="/courses">Foundation Class 9th & 10th</a></li>
+                    <li><a href="/courses">Full-Stack Development Bootcamp</a></li>
+                    <li><a href="/courses">Data Structures & Algorithms</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/courses">Courses</a></li>
+                    <li><a href="/why-us">Why Choose Us</a></li>
+                    <li><a href="/gallery">Gallery</a></li>
+                    <li><a href="/login">Student Dashboard</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col" id="contact">
+                <h4>Contact Us</h4>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>102, Cyber Heights, Tech Zone, Sector-62, Noida, UP, India</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>admissions@aetheracademy.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 Aether Academy. All Rights Reserved.</p>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <span class="dot"></span>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="js/main.js"></script>
+</body>
+</html>
